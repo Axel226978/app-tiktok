@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Promptes pour TikTok</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Générateur de Promptes pour TikTok</h1>
+            <p class="subtitle">Créez du contenu viral en quelques clics</p>
+        </header>
+
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('generate')">
+                    ✨ Générer des Concepts
+                </button>
+                <button class="tab-btn" onclick="switchTab('optimize')">
+                    🚀 Optimiser ma Vidéo
+                </button>
+                <button class="tab-btn" onclick="switchTab('analyze')">
+                    🎯 Analyser ma Vidéo
+                </button>
+                <button class="tab-btn" onclick="switchTab('pricing')">
+                    💎 Abonnements
+                </button>
+            </div>
+        </div>
+
+        <div class="generator-section" id="generate-tab">
+            <div class="input-group">
+                <label for="idea">
+                    💡 Idée principale de la vidéo
+                    <span class="tooltip-icon" data-tooltip="Décrivez précisément ce que vous voulez montrer dans votre vidéo. Soyez spécifique sur le contenu, l'angle et le message principal.">ⓘ</span>
+                </label>
+                <textarea id="idea" rows="2" placeholder="Ex: Je vends des portraits cartoon IA et je veux montrer un avant/après impressionnant"></textarea>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="niche">
+                        🎯 Niche / Thématique
+                        <span class="tooltip-icon" data-tooltip="Votre domaine d'activité ou sujet principal. Exemples: IA, cuisine, fitness, beauté, mode, gaming, business, etc.">ⓘ</span>
+                    </label>
+                    <input type="text" id="niche" placeholder="Ex: Intelligence artificielle">
+                </div>
+
+                <div class="input-group">
+                    <label for="duration">
+                        ⏱️ Durée
+                        <span class="tooltip-icon" data-tooltip="Durée estimée de votre vidéo TikTok. Les vidéos de 15-30s ont généralement un meilleur taux de rétention.">ⓘ</span>
+                    </label>
+                    <select id="duration">
+                        <option value="15">15 sec</option>
+                        <option value="25">25 sec</option>
+                        <option value="30">30 sec</option>
+                        <option value="45">45 sec</option>
+                        <option value="60" selected>60 sec</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="audience">
+                    👥 Public cible
+                    <span class="tooltip-icon" data-tooltip="Qui voulez-vous atteindre avec cette vidéo ? Définissez votre audience idéale pour adapter le ton et le message.">ⓘ</span>
+                </label>
+                <input type="text" id="audience" placeholder="Ex: Créateurs de contenu et utilisateurs TikTok curieux">
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="tone">
+                        🎭 Ton
+                        <span class="tooltip-icon" data-tooltip="L'ambiance et le style de communication de votre vidéo. Choisissez un ton qui correspond à votre personnalité et votre audience.">ⓘ</span>
+                    </label>
+                    <select id="tone">
+                        <option value="énergique et fun">Énergique et fun</option>
+                        <option value="professionnel">Professionnel</option>
+                        <option value="décontracté">Décontracté</option>
+                        <option value="inspirant">Inspirant</option>
+                        <option value="humoristique">Humoristique</option>
+                        <option value="éducatif">Éducatif</option>
+                        <option value="mystérieux">Mystérieux</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="objective">
+                        🎯 Objectif
+                        <span class="tooltip-icon" data-tooltip="Quel est le but principal de votre vidéo ? Voulez-vous informer, vendre, divertir ou créer de l'engagement ?">ⓘ</span>
+                    </label>
+                    <select id="objective">
+                        <option value="Donner envie d'essayer">Donner envie d'essayer</option>
+                        <option value="Éduquer">Éduquer</option>
+                        <option value="Divertir">Divertir</option>
+                        <option value="Inspirer">Inspirer</option>
+                        <option value="Vendre">Vendre</option>
+                        <option value="Créer une communauté">Créer une communauté</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="generate-btn" onclick="generateContent()">
+                ✨ Générer 3 concepts viraux
+            </button>
+        </div>
+
+        <div class="results-section" id="results" style="display: none;">
+            <h2 class="concepts-title">🎬 Vos 3 Concepts Viraux</h2>
+            <div id="concepts-container"></div>
+            
+            <button class="regenerate-btn" onclick="generateContent()">
+                🔄 Régénérer 3 nouveaux concepts
+            </button>
+        </div>
+
+        <div class="analyzer-section" id="analyze-tab" style="display: none;">
+            <div class="upload-area" id="upload-area">
+                <div class="upload-icon">🎥</div>
+                <h3>Importez votre vidéo TikTok</h3>
+                <p>Glissez-déposez votre vidéo ici ou cliquez pour sélectionner</p>
+                <p class="upload-info">Formats acceptés: MP4, MOV, AVI (Max: 100MB)</p>
+                <input type="file" id="video-input" accept="video/*" style="display: none;">
+                <button class="upload-btn" onclick="document.getElementById('video-input').click()">
+                    📁 Choisir une vidéo
+                </button>
+            </div>
+
+            <div class="video-preview-section" id="video-preview-section" style="display: none;">
+                <h3>📹 Aperçu de votre vidéo</h3>
+                <div class="video-preview-container">
+                    <video id="video-preview" controls></video>
+                    <div class="video-info" id="video-info"></div>
+                </div>
+                <button class="analyze-btn" onclick="analyzeVideo()">
+                    🔍 Analyser ma vidéo
+                </button>
+            </div>
+
+            <div class="analysis-results" id="analysis-results" style="display: none;">
+                <h2 class="analysis-title">📊 Résultats de l'Analyse</h2>
+                
+                <div class="score-card">
+                    <div class="overall-score" id="overall-score"></div>
+                    <div class="score-label">Score Global</div>
+                </div>
+
+                <div class="analysis-sections">
+                    <div class="analysis-card">
+                        <h3>🎯 Hook (Accroche)</h3>
+                        <div class="score-bar">
+                            <div class="score-fill" id="hook-score"></div>
+                        </div>
+                        <div class="feedback" id="hook-feedback"></div>
+                    </div>
+
+                    <div class="analysis-card">
+                        <h3>⏱️ Rétention</h3>
+                        <div class="score-bar">
+                            <div class="score-fill" id="retention-score"></div>
+                        </div>
+                        <div class="feedback" id="retention-feedback"></div>
+                    </div>
+
+                    <div class="analysis-card">
+                        <h3>🎬 Qualité Visuelle</h3>
+                        <div class="score-bar">
+                            <div class="score-fill" id="visual-score"></div>
+                        </div>
+                        <div class="feedback" id="visual-feedback"></div>
+                    </div>
+
+                    <div class="analysis-card">
+                        <h3>📢 Call-to-Action</h3>
+                        <div class="score-bar">
+                            <div class="score-fill" id="cta-score"></div>
+                        </div>
+                        <div class="feedback" id="cta-feedback"></div>
+                    </div>
+
+                    <div class="analysis-card">
+                        <h3>🎵 Audio & Musique</h3>
+                        <div class="score-bar">
+                            <div class="score-fill" id="audio-score"></div>
+                        </div>
+                        <div class="feedback" id="audio-feedback"></div>
+                    </div>
+                </div>
+
+                <div class="recommendations-section">
+                    <h3>💡 Recommandations pour Améliorer</h3>
+                    <div class="recommendations-list" id="recommendations-list"></div>
+                </div>
+
+                <button class="analyze-another-btn" onclick="resetAnalyzer()">
+                    🔄 Analyser une autre vidéo
+                </button>
+            </div>
+        </div>
+
+        <div class="optimizer-section" id="optimize-tab" style="display: none;">
+            <div class="upload-area" id="optimize-upload-area">
+                <div class="upload-icon">🚀</div>
+                <h3>Importez votre vidéo TikTok</h3>
+                <p>L'IA va générer automatiquement le titre et les hashtags optimisés</p>
+                <p class="upload-info">Formats acceptés: MP4, MOV, AVI (Max: 100MB)</p>
+                <input type="file" id="optimize-video-input" accept="video/*" style="display: none;">
+                <button class="upload-btn" onclick="document.getElementById('optimize-video-input').click()">
+                    📁 Choisir une vidéo
+                </button>
+            </div>
+
+            <div class="video-preview-section" id="optimize-preview-section" style="display: none;">
+                <h3>📹 Aperçu de votre vidéo</h3>
+                <div class="video-preview-container">
+                    <video id="optimize-video-preview" controls></video>
+                    <div class="video-info" id="optimize-video-info"></div>
+                </div>
+                
+                <div class="input-group" style="margin-top: 25px;">
+                    <label for="video-description">
+                        📝 Description de votre vidéo (optionnel)
+                        <span class="tooltip-icon" data-tooltip="Décrivez brièvement le contenu de votre vidéo pour des suggestions plus précises. L'IA analysera aussi la vidéo automatiquement.">ⓘ</span>
+                    </label>
+                    <textarea id="video-description" rows="3" placeholder="Ex: Transformation avant/après d'un portrait en style cartoon avec IA"></textarea>
+                </div>
+
+                <button class="analyze-btn" onclick="optimizeVideo()">
+                    🚀 Générer Titre & Hashtags
+                </button>
+            </div>
+
+            <div class="optimization-results" id="optimization-results" style="display: none;">
+                <h2 class="analysis-title">✨ Contenu Optimisé pour TikTok</h2>
+                
+                <div class="optimization-card">
+                    <h3>📝 Titres Suggérés</h3>
+                    <p class="card-subtitle">Choisissez celui qui correspond le mieux à votre vidéo</p>
+                    <div id="suggested-titles"></div>
+                </div>
+
+                <div class="optimization-card">
+                    <h3>#️⃣ Hashtags Optimisés</h3>
+                    <p class="card-subtitle">5 hashtags stratégiques pour maximiser votre portée</p>
+                    <div class="hashtags-optimized" id="optimized-hashtags"></div>
+                    <button class="copy-hashtags-btn" onclick="copyOptimizedHashtags()">
+                        📋 Copier les hashtags
+                    </button>
+                </div>
+
+                <div class="optimization-card">
+                    <h3>💬 Description Suggérée</h3>
+                    <p class="card-subtitle">Description complète prête à copier-coller</p>
+                    <div class="description-box" id="suggested-description"></div>
+                    <button class="copy-description-btn" onclick="copyDescription()">
+                        📋 Copier la description
+                    </button>
+                </div>
+
+                <div class="optimization-card tips-card">
+                    <h3>💡 Conseils d'Optimisation</h3>
+                    <div class="tips-list" id="optimization-tips"></div>
+                </div>
+
+                <button class="analyze-another-btn" onclick="resetOptimizer()">
+                    🔄 Optimiser une autre vidéo
+                </button>
+            </div>
+        </div>
+
+        <div class="pricing-section" id="pricing-tab" style="display: none;">
+            <h2 class="pricing-title">💎 Choisissez Votre Abonnement</h2>
+            <p class="pricing-subtitle">Débloquez tout le potentiel de votre contenu TikTok</p>
+
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="plan-badge">GRATUIT</div>
+                    <h3>Starter</h3>
+                    <div class="price">
+                        <span class="amount">0€</span>
+                        <span class="period">/mois</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>✅ 5 générations de concepts par jour</li>
+                        <li>✅ Analyse basique de vidéos</li>
+                        <li>✅ 3 optimisations par jour</li>
+                        <li>❌ Pas de support prioritaire</li>
+                        <li>❌ Pas d'accès aux templates premium</li>
+                    </ul>
+                    <button class="plan-btn plan-btn-free">Plan Actuel</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="plan-badge popular">POPULAIRE</div>
+                    <h3>Pro</h3>
+                    <div class="price">
+                        <span class="amount">19€</span>
+                        <span class="period">/mois</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>✅ Générations illimitées</li>
+                        <li>✅ Analyse avancée avec IA</li>
+                        <li>✅ Optimisations illimitées</li>
+                        <li>✅ Templates premium exclusifs</li>
+                        <li>✅ Support prioritaire 24/7</li>
+                        <li>✅ Statistiques détaillées</li>
+                    </ul>
+                    <button class="plan-btn plan-btn-pro">Choisir Pro</button>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="plan-badge">BUSINESS</div>
+                    <h3>Enterprise</h3>
+                    <div class="price">
+                        <span class="amount">49€</span>
+                        <span class="period">/mois</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>✅ Tout du plan Pro</li>
+                        <li>✅ Gestion multi-comptes (5 comptes)</li>
+                        <li>✅ API access pour automatisation</li>
+                        <li>✅ Analyse concurrentielle</li>
+                        <li>✅ Rapports personnalisés</li>
+                        <li>✅ Formation personnalisée 1-on-1</li>
+                        <li>✅ Account manager dédié</li>
+                    </ul>
+                    <button class="plan-btn plan-btn-enterprise">Choisir Enterprise</button>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h3>❓ Questions Fréquentes</h3>
+                <div class="faq-item">
+                    <h4>Puis-je changer d'abonnement à tout moment ?</h4>
+                    <p>Oui, vous pouvez upgrader ou downgrader votre abonnement à tout moment. Les changements prennent effet immédiatement.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Y a-t-il un engagement ?</h4>
+                    <p>Non, tous nos abonnements sont sans engagement. Vous pouvez annuler à tout moment.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Quels moyens de paiement acceptez-vous ?</h4>
+                    <p>Nous acceptons les cartes bancaires (Visa, Mastercard, Amex) et PayPal.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
