@@ -498,33 +498,41 @@ document.getElementById('idea').addEventListener('keypress', function(event) {
 
 function switchTab(tab) {
     const generateTab = document.getElementById('generate-tab');
+    const appVideoTab = document.getElementById('appvideo-tab');
     const optimizeTab = document.getElementById('optimize-tab');
     const analyzeTab = document.getElementById('analyze-tab');
     const pricingTab = document.getElementById('pricing-tab');
     const results = document.getElementById('results');
+    const appVideoResults = document.getElementById('app-video-results');
     const tabBtns = document.querySelectorAll('.tab-btn');
     
     tabBtns.forEach(btn => btn.classList.remove('active'));
     
     generateTab.style.display = 'none';
+    appVideoTab.style.display = 'none';
     optimizeTab.style.display = 'none';
     analyzeTab.style.display = 'none';
     pricingTab.style.display = 'none';
     results.style.display = 'none';
+    appVideoResults.style.display = 'none';
     
     if (tab === 'generate') {
         generateTab.style.display = 'block';
         results.style.display = document.getElementById('concepts-container').children.length > 0 ? 'block' : 'none';
         tabBtns[0].classList.add('active');
+    } else if (tab === 'appvideo') {
+        appVideoTab.style.display = 'block';
+        appVideoResults.style.display = document.getElementById('timeline-script').innerHTML ? 'block' : 'none';
+        tabBtns[1].classList.add('active');
     } else if (tab === 'optimize') {
         optimizeTab.style.display = 'block';
-        tabBtns[1].classList.add('active');
+        tabBtns[2].classList.add('active');
     } else if (tab === 'analyze') {
         analyzeTab.style.display = 'block';
-        tabBtns[2].classList.add('active');
+        tabBtns[3].classList.add('active');
     } else if (tab === 'pricing') {
         pricingTab.style.display = 'block';
-        tabBtns[3].classList.add('active');
+        tabBtns[4].classList.add('active');
     }
 }
 
@@ -1050,4 +1058,485 @@ function resetOptimizer() {
     document.getElementById('video-description').value = '';
     currentOptimizeVideoFile = null;
     optimizeVideoInput.value = '';
+}
+
+// ============================================
+// SYSTÈME DE GÉNÉRATION DE VIDÉO D'APPLICATION
+// ============================================
+
+function generateAppVideo() {
+    const appUrl = document.getElementById('app-url').value.trim();
+    const appName = document.getElementById('app-name').value.trim();
+    const appDescription = document.getElementById('app-description').value.trim();
+    const duration = parseInt(document.getElementById('video-duration').value);
+    const style = document.getElementById('video-style').value;
+    
+    if (!appUrl || !appName) {
+        alert('Veuillez renseigner au minimum le lien et le nom de votre application.');
+        return;
+    }
+    
+    document.getElementById('app-video-results').style.display = 'block';
+    
+    setTimeout(() => {
+        const videoData = createAppVideoScript(appName, appDescription, duration, style);
+        displayAppVideoResults(videoData);
+        document.getElementById('app-video-results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 500);
+}
+
+function createAppVideoScript(appName, description, duration, style) {
+    const timeline = generateTimeline(appName, description, duration, style);
+    const shootingPlan = generateShootingPlan(duration, style);
+    const audioSuggestions = generateAudioSuggestions(style);
+    const effects = generateEffects(duration, style);
+    const metadata = generateVideoMetadata(appName, description, style);
+    
+    return {
+        appName,
+        duration,
+        timeline,
+        shootingPlan,
+        audioSuggestions,
+        effects,
+        metadata
+    };
+}
+
+function generateTimeline(appName, description, duration, style) {
+    const segments = [];
+    const desc = description || `une application révolutionnaire`;
+    
+    if (duration <= 15) {
+        segments.push({
+            time: '0-2s',
+            action: `Hook visuel explosif`,
+            text: `"Découvre ${appName} 🔥"`,
+            visual: 'Montrer l\'écran principal de l\'app avec un zoom dynamique'
+        });
+        segments.push({
+            time: '2-8s',
+            action: 'Démonstration rapide',
+            text: `Voici ce que ça fait`,
+            visual: 'Enchaîner 3-4 fonctionnalités clés en accéléré'
+        });
+        segments.push({
+            time: '8-15s',
+            action: 'Bénéfice + CTA',
+            text: `${appName} change tout. Télécharge maintenant! 👇`,
+            visual: 'Résultat final impressionnant + logo de l\'app'
+        });
+    } else if (duration <= 30) {
+        segments.push({
+            time: '0-3s',
+            action: 'Hook accrocheur',
+            text: style === 'viral' ? `Tu DOIS voir cette app 😱` : `Découvre ${appName}`,
+            visual: 'Écran d\'accueil de l\'app avec effet de glitch ou zoom'
+        });
+        segments.push({
+            time: '3-8s',
+            action: 'Problème/Promesse',
+            text: `Tu perds du temps avec ${description.includes('gestion') ? 'tes tâches' : 'ton organisation'}?`,
+            visual: 'Montrer le problème (écran confus, désorganisé)'
+        });
+        segments.push({
+            time: '8-20s',
+            action: 'Solution & Démo',
+            text: `${appName} résout ça en 3 clics`,
+            visual: 'Démonstration fluide des fonctionnalités principales'
+        });
+        segments.push({
+            time: '20-27s',
+            action: 'Résultat',
+            text: 'Regarde le résultat 🚀',
+            visual: 'Montrer le résultat final, interface propre et organisée'
+        });
+        segments.push({
+            time: '27-30s',
+            action: 'CTA fort',
+            text: 'Lien en bio! Télécharge maintenant 👇',
+            visual: 'Logo + animation de téléchargement'
+        });
+    } else if (duration <= 45) {
+        segments.push({
+            time: '0-3s',
+            action: 'Hook puissant',
+            text: `Cette app va changer ta vie 🔥`,
+            visual: 'Résultat final impressionnant en premier'
+        });
+        segments.push({
+            time: '3-10s',
+            action: 'Contexte & Problème',
+            text: `On a tous ce problème avec ${description.split(' ')[0]}...`,
+            visual: 'Storytelling du problème commun'
+        });
+        segments.push({
+            time: '10-15s',
+            action: 'Introduction de la solution',
+            text: `J'ai trouvé ${appName}`,
+            visual: 'Première apparition de l\'app'
+        });
+        segments.push({
+            time: '15-35s',
+            action: 'Démonstration complète',
+            text: 'Laisse-moi te montrer comment ça marche',
+            visual: 'Tutoriel détaillé des fonctionnalités principales'
+        });
+        segments.push({
+            time: '35-42s',
+            action: 'Résultat & Bénéfices',
+            text: 'Maintenant tout est organisé en 2 minutes',
+            visual: 'Avant/Après ou résultat final'
+        });
+        segments.push({
+            time: '42-45s',
+            action: 'CTA + Engagement',
+            text: 'Dis-moi en commentaire si tu veux le lien! 👇',
+            visual: 'Appel à l\'action avec animation'
+        });
+    } else {
+        segments.push({
+            time: '0-4s',
+            action: 'Hook storytelling',
+            text: `Il y a 3 mois, je galérais avec ${description.split(' ')[0]}...`,
+            visual: 'Storytelling personnel, écran de problème'
+        });
+        segments.push({
+            time: '4-12s',
+            action: 'Développement du problème',
+            text: 'Je perdais des heures chaque jour...',
+            visual: 'Montrer la frustration, écrans désorganisés'
+        });
+        segments.push({
+            time: '12-18s',
+            action: 'Découverte de la solution',
+            text: `Puis j'ai découvert ${appName}`,
+            visual: 'Transition vers l\'app, première impression'
+        });
+        segments.push({
+            time: '18-45s',
+            action: 'Tutoriel complet',
+            text: 'Voici comment l\'utiliser étape par étape',
+            visual: 'Démonstration détaillée de toutes les fonctionnalités'
+        });
+        segments.push({
+            time: '45-55s',
+            action: 'Résultats & Transformation',
+            text: 'Maintenant je gagne 2h par jour',
+            visual: 'Avant/Après impressionnant, témoignage'
+        });
+        segments.push({
+            time: '55-60s',
+            action: 'CTA & Engagement',
+            text: 'Lien en bio! Commente "APP" pour le recevoir 👇',
+            visual: 'Appel à l\'action fort avec animation'
+        });
+    }
+    
+    return segments;
+}
+
+function generateShootingPlan(duration, style) {
+    const plans = [];
+    
+    if (style === 'dynamique' || style === 'viral') {
+        plans.push({
+            title: 'Caméra & Cadrage',
+            details: [
+                '📱 Filmer en mode portrait (9:16)',
+                '🎥 Utiliser un trépied ou stabilisateur',
+                '🔄 Alterner entre gros plans et plans larges',
+                '⚡ Mouvements rapides et dynamiques'
+            ]
+        });
+    } else if (style === 'professionnel') {
+        plans.push({
+            title: 'Caméra & Cadrage',
+            details: [
+                '📱 Format portrait 9:16 stabilisé',
+                '🎥 Plans fixes et professionnels',
+                '💡 Éclairage doux et uniforme',
+                '🎨 Arrière-plan épuré'
+            ]
+        });
+    } else {
+        plans.push({
+            title: 'Caméra & Cadrage',
+            details: [
+                '📱 Format portrait 9:16',
+                '🎥 Mélange de plans fixes et mouvements',
+                '💡 Bon éclairage naturel ou artificiel',
+                '🎬 Transitions fluides entre les plans'
+            ]
+        });
+    }
+    
+    plans.push({
+        title: 'Capture d\'écran',
+        details: [
+            '📲 Enregistrer l\'écran de l\'app en haute qualité',
+            '👆 Montrer les interactions tactiles (doigts visibles)',
+            '⚡ Accélérer les parties longues (x2 ou x3)',
+            '✨ Ajouter des zooms sur les éléments importants'
+        ]
+    });
+    
+    plans.push({
+        title: 'Séquences clés',
+        details: [
+            '🎬 Hook: Plan serré sur l\'écran principal',
+            '🎯 Démo: Enchaîner 3-5 fonctionnalités',
+            '✨ Résultat: Montrer le résultat final impressionnant',
+            '📢 CTA: Logo de l\'app + texte d\'appel à l\'action'
+        ]
+    });
+    
+    return plans;
+}
+
+function generateAudioSuggestions(style) {
+    const suggestions = [];
+    
+    if (style === 'dynamique' || style === 'viral') {
+        suggestions.push({
+            type: 'Musique tendance',
+            examples: [
+                '🎵 Son viral du moment sur TikTok',
+                '🔥 Beat énergique et rapide (130-140 BPM)',
+                '⚡ Drops synchronisés avec les transitions'
+            ]
+        });
+        suggestions.push({
+            type: 'Voix-off',
+            style: 'Énergique, rapide, enthousiaste. Parler vite pour créer de l\'urgence.'
+        });
+    } else if (style === 'professionnel') {
+        suggestions.push({
+            type: 'Musique',
+            examples: [
+                '🎹 Musique corporate moderne',
+                '🎼 Instrumentale douce en arrière-plan',
+                '📊 Pas de musique trop présente'
+            ]
+        });
+        suggestions.push({
+            type: 'Voix-off',
+            style: 'Ton professionnel, posé, clair. Articulation parfaite.'
+        });
+    } else if (style === 'storytelling') {
+        suggestions.push({
+            type: 'Musique',
+            examples: [
+                '🎭 Musique émotionnelle progressive',
+                '🎬 Build-up vers le climax',
+                '💫 Musique inspirante pour la fin'
+            ]
+        });
+        suggestions.push({
+            type: 'Voix-off',
+            style: 'Ton narratif, personnel, authentique. Raconter une histoire.'
+        });
+    } else {
+        suggestions.push({
+            type: 'Musique',
+            examples: [
+                '🎵 Son tendance adapté au contenu',
+                '🎶 Beat modéré (100-120 BPM)',
+                '🔊 Volume équilibré avec la voix'
+            ]
+        });
+        suggestions.push({
+            type: 'Voix-off',
+            style: 'Ton naturel, conversationnel, comme si tu parlais à un ami.'
+        });
+    }
+    
+    suggestions.push({
+        type: 'Effets sonores',
+        examples: [
+            '✨ Whoosh pour les transitions',
+            '🔔 Ding pour les points importants',
+            '📱 Sons d\'interface (clics, swipes)'
+        ]
+    });
+    
+    return suggestions;
+}
+
+function generateEffects(duration, style) {
+    const effects = [];
+    
+    effects.push({
+        category: 'Transitions',
+        list: [
+            '⚡ Zoom rapide entre les sections',
+            '🔄 Swipe horizontal pour changer de fonctionnalité',
+            '✨ Glitch effect sur le hook',
+            '🎬 Cut sec pour le rythme'
+        ]
+    });
+    
+    effects.push({
+        category: 'Texte & Sous-titres',
+        list: [
+            '📝 Sous-titres automatiques (OBLIGATOIRE)',
+            '💬 Texte animé pour les points clés',
+            '🎯 Mots-clés en surbrillance',
+            '✨ Emojis pour renforcer le message'
+        ]
+    });
+    
+    if (style === 'dynamique' || style === 'viral') {
+        effects.push({
+            category: 'Effets visuels',
+            list: [
+                '🔥 Particules de feu sur les moments forts',
+                '⚡ Flash blanc sur les transitions',
+                '🌟 Étoiles scintillantes',
+                '📊 Graphiques animés pour les stats'
+            ]
+        });
+    }
+    
+    effects.push({
+        category: 'Vitesse',
+        list: [
+            `⏩ Accélérer les parties longues (x2)`,
+            `⏸️ Ralenti sur le résultat final (0.5x)`,
+            `⚡ Rythme rapide général (${duration <= 30 ? 'très important' : 'important'})`
+        ]
+    });
+    
+    return effects;
+}
+
+function generateVideoMetadata(appName, description, style) {
+    const titles = [
+        `🔥 ${appName} va changer ta vie!`,
+        `😱 Cette app est INCROYABLE`,
+        `✨ ${appName} - Tu dois voir ça`,
+        `🚀 Comment ${appName} m'a fait gagner 2h/jour`
+    ];
+    
+    const hashtags = ['#app', '#application', '#tech', '#productivité', '#astuce'];
+    
+    if (description.toLowerCase().includes('ia') || description.toLowerCase().includes('intelligence')) {
+        hashtags.push('#ia', '#ai');
+    }
+    if (description.toLowerCase().includes('productiv') || description.toLowerCase().includes('gestion')) {
+        hashtags.push('#productivity', '#organisation');
+    }
+    
+    const caption = `Découvre ${appName}, ${description || 'une app qui va te faciliter la vie'} 🚀\n\n💬 Dis-moi en commentaire si tu veux le lien!\n👉 Sauvegarde pour plus tard\n❤️ Like si c'est utile!`;
+    
+    return {
+        title: titles[Math.floor(Math.random() * titles.length)],
+        hashtags: hashtags.slice(0, 5),
+        caption
+    };
+}
+
+function displayAppVideoResults(videoData) {
+    document.getElementById('generated-app-name').textContent = videoData.appName;
+    document.getElementById('duration-badge').textContent = `${videoData.duration}s`;
+    
+    const timelineHtml = videoData.timeline.map(segment => `
+        <div class="timeline-item">
+            <div class="timeline-time">${segment.time}</div>
+            <div class="timeline-content">
+                <h5>${segment.action}</h5>
+                <p class="timeline-text"><strong>Texte:</strong> "${segment.text}"</p>
+                <p class="timeline-visual"><strong>Visuel:</strong> ${segment.visual}</p>
+            </div>
+        </div>
+    `).join('');
+    document.getElementById('timeline-script').innerHTML = timelineHtml;
+    
+    const shootingHtml = videoData.shootingPlan.map(plan => `
+        <div class="shooting-section">
+            <h5>${plan.title}</h5>
+            <ul class="shooting-list">
+                ${plan.details.map(detail => `<li>${detail}</li>`).join('')}
+            </ul>
+        </div>
+    `).join('');
+    document.getElementById('shooting-plan').innerHTML = shootingHtml;
+    
+    const audioHtml = videoData.audioSuggestions.map(audio => `
+        <div class="audio-section">
+            <h5>${audio.type}</h5>
+            ${audio.examples ? `<ul class="audio-list">
+                ${audio.examples.map(ex => `<li>${ex}</li>`).join('')}
+            </ul>` : `<p class="audio-style">${audio.style}</p>`}
+        </div>
+    `).join('');
+    document.getElementById('audio-suggestions').innerHTML = audioHtml;
+    
+    const effectsHtml = videoData.effects.map(effect => `
+        <div class="effect-category">
+            <h5>${effect.category}</h5>
+            <ul class="effect-list">
+                ${effect.list.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+        </div>
+    `).join('');
+    document.getElementById('effects-list').innerHTML = effectsHtml;
+    
+    document.getElementById('video-title').textContent = videoData.metadata.title;
+    document.getElementById('video-hashtags').innerHTML = videoData.metadata.hashtags.map(tag => 
+        `<span class="hashtag-tag">${tag}</span>`
+    ).join('');
+    document.getElementById('video-caption').textContent = videoData.metadata.caption;
+    
+    window.currentAppVideoScript = generateFullScriptText(videoData);
+}
+
+function generateFullScriptText(videoData) {
+    let script = `🎥 SCRIPT VIDÉO - ${videoData.appName} (${videoData.duration}s)\n\n`;
+    script += `═══════════════════════════════════════\n\n`;
+    
+    script += `📋 TIMELINE COMPLÈTE:\n\n`;
+    videoData.timeline.forEach(segment => {
+        script += `⏱️ ${segment.time} - ${segment.action}\n`;
+        script += `   Texte: "${segment.text}"\n`;
+        script += `   Visuel: ${segment.visual}\n\n`;
+    });
+    
+    script += `\n🎬 PLAN DE TOURNAGE:\n\n`;
+    videoData.shootingPlan.forEach(plan => {
+        script += `${plan.title}:\n`;
+        plan.details.forEach(detail => script += `  ${detail}\n`);
+        script += `\n`;
+    });
+    
+    script += `\n🎵 AUDIO:\n\n`;
+    videoData.audioSuggestions.forEach(audio => {
+        script += `${audio.type}:\n`;
+        if (audio.examples) {
+            audio.examples.forEach(ex => script += `  ${ex}\n`);
+        } else {
+            script += `  ${audio.style}\n`;
+        }
+        script += `\n`;
+    });
+    
+    script += `\n✨ EFFETS:\n\n`;
+    videoData.effects.forEach(effect => {
+        script += `${effect.category}:\n`;
+        effect.list.forEach(item => script += `  ${item}\n`);
+        script += `\n`;
+    });
+    
+    script += `\n📝 MÉTADONNÉES:\n\n`;
+    script += `Titre: ${videoData.metadata.title}\n`;
+    script += `Hashtags: ${videoData.metadata.hashtags.join(' ')}\n`;
+    script += `Description: ${videoData.metadata.caption}\n`;
+    
+    return script;
+}
+
+function copyAppVideoScript() {
+    navigator.clipboard.writeText(window.currentAppVideoScript).then(() => {
+        showNotification('✅ Script complet copié!');
+    });
 }

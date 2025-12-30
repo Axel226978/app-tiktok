@@ -18,6 +18,9 @@
                 <button class="tab-btn active" onclick="switchTab('generate')">
                     ✨ Générer des Concepts
                 </button>
+                <button class="tab-btn" onclick="switchTab('appvideo')">
+                    🎥 Créer Vidéo App
+                </button>
                 <button class="tab-btn" onclick="switchTab('optimize')">
                     🚀 Optimiser ma Vidéo
                 </button>
@@ -27,6 +30,130 @@
                 <button class="tab-btn" onclick="switchTab('pricing')">
                     💎 Abonnements
                 </button>
+            </div>
+        </div>
+
+        <div class="app-video-section" id="appvideo-tab" style="display: none;">
+            <div class="section-intro">
+                <h2>🎥 Générateur de Vidéo de Présentation d'App</h2>
+                <p class="section-description">Importez le lien de votre application et l'IA créera automatiquement une vidéo TikTok complète pour la présenter</p>
+            </div>
+
+            <div class="input-group">
+                <label for="app-url">
+                    🔗 Lien de votre application
+                    <span class="tooltip-icon" data-tooltip="Collez l'URL de votre application (site web, app store, etc.). L'IA analysera le contenu pour créer une présentation engageante.">ⓘ</span>
+                </label>
+                <input type="url" id="app-url" placeholder="https://votre-application.com">
+            </div>
+
+            <div class="input-group">
+                <label for="app-name">
+                    📱 Nom de l'application
+                    <span class="tooltip-icon" data-tooltip="Le nom de votre application tel qu'il apparaîtra dans la vidéo.">ⓘ</span>
+                </label>
+                <input type="text" id="app-name" placeholder="Ex: MonApp Pro">
+            </div>
+
+            <div class="input-group">
+                <label for="app-description">
+                    📝 Description courte de l'app (optionnel)
+                    <span class="tooltip-icon" data-tooltip="Décrivez brièvement ce que fait votre app. Plus vous êtes précis, meilleure sera la vidéo générée.">ⓘ</span>
+                </label>
+                <textarea id="app-description" rows="3" placeholder="Ex: Application de gestion de tâches avec IA qui organise automatiquement votre journée"></textarea>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="video-duration">
+                        ⏱️ Durée de la vidéo
+                        <span class="tooltip-icon" data-tooltip="Choisissez la durée idéale pour votre vidéo TikTok. Les vidéos courtes (10-30s) ont généralement plus d'engagement.">ⓘ</span>
+                    </label>
+                    <select id="video-duration">
+                        <option value="10">10 secondes</option>
+                        <option value="15">15 secondes</option>
+                        <option value="20">20 secondes</option>
+                        <option value="30" selected>30 secondes</option>
+                        <option value="45">45 secondes</option>
+                        <option value="60">60 secondes</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="video-style">
+                        🎨 Style de présentation
+                        <span class="tooltip-icon" data-tooltip="Le ton et le style de la vidéo générée.">ⓘ</span>
+                    </label>
+                    <select id="video-style">
+                        <option value="dynamique">Dynamique & Énergique</option>
+                        <option value="professionnel">Professionnel</option>
+                        <option value="storytelling">Storytelling</option>
+                        <option value="tutoriel">Tutoriel / Démo</option>
+                        <option value="viral">Viral & Accrocheur</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="generate-btn" onclick="generateAppVideo()">
+                🎬 Générer la Vidéo
+            </button>
+        </div>
+
+        <div class="app-video-results" id="app-video-results" style="display: none;">
+            <h2 class="concepts-title">🎥 Votre Vidéo de Présentation</h2>
+            
+            <div class="video-script-card">
+                <div class="video-header">
+                    <h3 id="generated-app-name"></h3>
+                    <span class="duration-badge" id="duration-badge"></span>
+                </div>
+
+                <div class="script-section">
+                    <h4>🎬 Script Complet de la Vidéo</h4>
+                    <div class="timeline-script" id="timeline-script"></div>
+                </div>
+
+                <div class="script-section">
+                    <h4>🎥 Plan de Tournage Détaillé</h4>
+                    <div class="shooting-plan" id="shooting-plan"></div>
+                </div>
+
+                <div class="script-section">
+                    <h4>🎵 Suggestions Audio</h4>
+                    <div class="audio-suggestions" id="audio-suggestions"></div>
+                </div>
+
+                <div class="script-section">
+                    <h4>✨ Effets & Transitions</h4>
+                    <div class="effects-list" id="effects-list"></div>
+                </div>
+
+                <div class="script-section">
+                    <h4>📝 Titre & Hashtags</h4>
+                    <div class="video-metadata">
+                        <div class="metadata-item">
+                            <strong>Titre:</strong>
+                            <p id="video-title"></p>
+                        </div>
+                        <div class="metadata-item">
+                            <strong>Hashtags:</strong>
+                            <div class="hashtags-grid" id="video-hashtags"></div>
+                        </div>
+                        <div class="metadata-item">
+                            <strong>Description:</strong>
+                            <p id="video-caption"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="copy-all-btn" onclick="copyAppVideoScript()">
+                        📋 Copier Tout le Script
+                    </button>
+                    <button class="regenerate-btn" onclick="generateAppVideo()">
+                        🔄 Régénérer
+                    </button>
+                </div>
             </div>
         </div>
 
